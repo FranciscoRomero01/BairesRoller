@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pago | BairesRoller</title>
+  <meta name="description" content="Cortinas roller Blackout y Screen, estándar y a medida. Envío gratis a todo el país.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/pago.css">
+</head>
+<body>
+  <div class="top">Envío gratis CABA y GBA · Pagá de forma segura con Mercado Pago · [PROMO]</div>
+  <header>
+    <div class="w hd">
+      <a class="logo" href="index.html"><img src="mult/Logo.jpg" alt="Logo BairesRoller"></a>
+
+      <nav class="nav" id="menu-principal" aria-label="Principal">
+        <a href="producto.html?p=blackout-estandar">Blackout</a>
+        <a href="producto.html?p=screen-estandar">Screen</a>
+        <a href="producto.html?p=a-medida">A medida</a>
+        <a href="index.html#como">Cómo medir e instalar</a>
+        <a href="#contacto">Contacto</a>
+        <input class="buscador" aria-label="Buscar" placeholder="Buscar productos">
+      </nav>
+
+      <div class="r">
+        <a href="carrito.html" class="btn">Carrito (<span class="n">0</span>)</a>
+        <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="cart">
+    <div class="w" style="padding-top:28px;display:block">
+      <h1 style="font-size:38px;margin-bottom:12px">Pago</h1>
+      <ol class="pasos">
+        <li><a href="carrito.html" class="lnk">1. Carrito</a></li>
+        <li><a href="carrito.html#datos" class="lnk">2. Datos y envío</a></li>
+        <li><b>3. Pago</b></li>
+        <li class="mut">4. Confirmación</li>
+      </ol>
+    </div>
+
+    <div class="w">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="card" style="padding:24px">
+          <h2 style="font-size:24px">Tus datos</h2>
+          <div id="cli"></div>
+          <a href="carrito.html#datos" class="lnk" style="margin-top:8px">Editar datos</a>
+        </div>
+        <div class="card" style="padding:24px;gap:16px">
+          <h2 style="font-size:24px">Pagá con Mercado Pago</h2>
+          <p class="mut" style="margin:0">Te llevamos a la página segura de Mercado Pago para pagar con tarjeta, cuotas o dinero en cuenta. Después volvés acá con la confirmación.</p>
+          <button type="button" class="btn" id="pagarmp">Pagar con Mercado Pago</button>
+        </div>
+      </div>
+
+      <aside class="card" id="res" style="gap:16px;padding:24px;background:var(--bg)" aria-label="Resumen del pedido"></aside>
+    </div>
+  </main>
+
+  <footer id="contacto">
+    <div class="w g4" style="gap:32px">
+      <div><img src="mult/Logo.jpg" alt="Logo BairesRoller" style="height:80px;border-radius:8px"><p>01123969935<br>bairesroller@outlook.com</p></div>
+      <div><b>Ayuda</b><p>Cómo medir<br>Cómo instalar<br>Preguntas frecuentes<br>Contacto</p></div>
+      <div><b>Empresa</b><p>Quiénes somos<br>Términos y condiciones</p></div>
+      <div><b>Seguinos</b><br><a href="#">Instagram</a><br><a href="#">Facebook</a><br><a href="https://api.whatsapp.com/send?phone=541123969935">WhatsApp</a></div>
+    </div>
+  </footer>
+  <a href="https://api.whatsapp.com/send?phone=541123969935&text=Hola!%20Quiero%20mas%20informacion%20.." class="btn wa">WhatsApp</a>
+  <script src="js/global.js"></script>
+  <script src="js/pago.js"></script>
+</body>
+</html>

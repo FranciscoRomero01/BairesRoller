@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Carrito | BairesRoller</title>
+  <meta name="description" content="Cortinas roller Blackout y Screen, estándar y a medida. Envío gratis a todo el país.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/carrito.css">
+</head>
+<body>
+  <div class="top">Envío gratis CABA y GBA · Pagá de forma segura con Mercado Pago · [PROMO]</div>
+  <header>
+    <div class="w hd">
+      <a class="logo" href="index.html"><img src="mult/Logo.jpg" alt="Logo BairesRoller"></a>
+
+      <nav class="nav" id="menu-principal" aria-label="Principal">
+        <a href="producto.html?p=blackout-estandar">Blackout</a>
+        <a href="producto.html?p=screen-estandar">Screen</a>
+        <a href="producto.html?p=a-medida">A medida</a>
+        <a href="index.html#como">Cómo medir e instalar</a>
+        <a href="#contacto">Contacto</a>
+        <input class="buscador" aria-label="Buscar" placeholder="Buscar productos">
+      </nav>
+
+      <div class="r">
+        <a href="carrito.html" class="btn">Carrito (<span class="n">0</span>)</a>
+        <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="cart">
+    <div class="w" style="padding-top:28px;display:block">
+      <h1 id="titulo-paso" style="font-size:38px;margin-bottom:12px">Tu carrito</h1>
+      <ol class="pasos" id="pasos">
+        <li><b>1. Carrito</b></li>
+        <li class="mut">2. Datos y envío</li>
+        <li class="mut">3. Pago</li>
+        <li class="mut">4. Confirmación</li>
+      </ol>
+    </div>
+
+    <div class="w">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div id="lista" style="display:flex;flex-direction:column;gap:16px"></div>
+
+        <form id="datos" class="card" novalidate style="padding:24px;gap:18px;display:none">
+          <div>
+            <h2 style="font-size:24px">Datos de contacto y entrega</h2>
+            <p class="mut" style="margin:6px 0 0;font-size:14px">Completá tus datos para coordinar el envío gratis.</p>
+          </div>
+          <div class="fg">
+            <div class="full">
+              <label for="nom">Nombre y apellido *</label>
+              <input id="nom" name="nom" type="text" autocomplete="name" placeholder="Ej: Juan Pérez" required>
+              <small class="err-msg" data-err="nom"></small>
+            </div>
+            <div>
+              <label for="mail">Email *</label>
+              <input id="mail" name="mail" type="email" autocomplete="email" placeholder="nombre@ejemplo.com" required>
+              <small class="err-msg" data-err="mail"></small>
+            </div>
+            <div>
+              <label for="tel">Teléfono / WhatsApp *</label>
+              <input id="tel" name="tel" type="tel" autocomplete="tel" placeholder="Ej: 11 2345-6789" required>
+              <small class="err-msg" data-err="tel"></small>
+            </div>
+            <div class="full">
+              <label for="dir">Calle y número *</label>
+              <input id="dir" name="dir" type="text" autocomplete="street-address" placeholder="Ej: Av. San Martín 1234" required>
+              <small class="err-msg" data-err="dir"></small>
+            </div>
+            <div>
+              <label for="loc">Localidad *</label>
+              <input id="loc" name="loc" type="text" autocomplete="address-level2" placeholder="Ej: Adrogué" required>
+              <small class="err-msg" data-err="loc"></small>
+            </div>
+            <div>
+              <label for="prov">Provincia *</label>
+              <select id="prov" name="prov" autocomplete="address-level1" required>
+                <option value="">Seleccioná una provincia</option>
+                <option value="Buenos Aires">Buenos Aires</option>
+                <option value="Ciudad Autónoma de Buenos Aires">Ciudad Autónoma de Buenos Aires</option>
+                <option value="Catamarca">Catamarca</option>
+                <option value="Chaco">Chaco</option>
+                <option value="Chubut">Chubut</option>
+                <option value="Córdoba">Córdoba</option>
+                <option value="Corrientes">Corrientes</option>
+                <option value="Entre Ríos">Entre Ríos</option>
+                <option value="Formosa">Formosa</option>
+                <option value="Jujuy">Jujuy</option>
+                <option value="La Pampa">La Pampa</option>
+                <option value="La Rioja">La Rioja</option>
+                <option value="Mendoza">Mendoza</option>
+                <option value="Misiones">Misiones</option>
+                <option value="Neuquén">Neuquén</option>
+                <option value="Río Negro">Río Negro</option>
+                <option value="Salta">Salta</option>
+                <option value="San Juan">San Juan</option>
+                <option value="San Luis">San Luis</option>
+                <option value="Santa Cruz">Santa Cruz</option>
+                <option value="Santa Fe">Santa Fe</option>
+                <option value="Santiago del Estero">Santiago del Estero</option>
+                <option value="Tierra del Fuego">Tierra del Fuego</option>
+                <option value="Tucumán">Tucumán</option>
+              </select>
+              <small class="err-msg" data-err="prov"></small>
+            </div>
+            <div>
+              <label for="cp">Código postal *</label>
+              <input id="cp" name="cp" type="text" autocomplete="postal-code" placeholder="Ej: 1846" required>
+              <small class="err-msg" data-err="cp"></small>
+            </div>
+            <div class="full">
+              <label for="nota">Notas para la entrega (opcional)</label>
+              <textarea id="nota" name="nota" rows="3" placeholder="Piso, depto, horario de referencia"></textarea>
+            </div>
+          </div>
+          <p class="err" id="err-datos" role="alert"></p>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)">
+            <button type="button" class="lnk" id="volver">← Volver al carrito</button>
+            <button type="submit" class="btn">Continuar al pago</button>
+          </div>
+        </form>
+
+        <a id="seguir" href="index.html#productos" style="text-decoration:underline">← Seguir comprando</a>
+      </div>
+
+      <aside class="card" style="gap:16px;padding:24px;background:var(--bg)" aria-label="Resumen del pedido">
+        <h2 style="font-size:24px">Resumen del pedido</h2>
+        <div id="res-detalle" style="display:flex;flex-direction:column;gap:12px"></div>
+        <span class="mut" style="font-size:14px">Cuotas disponibles con Mercado Pago</span>
+        <button type="button" class="btn" id="pagar">Avanzar con la compra</button>
+        <div class="mut" style="font-size:13px;line-height:1.6">Entrega en [X] días hábiles, la hacemos nosotros.<br>Pagás de forma segura con Mercado Pago.</div>
+      </aside>
+    </div>
+  </main>
+
+  <footer id="contacto">
+    <div class="w g4" style="gap:32px">
+      <div><img src="mult/Logo.jpg" alt="Logo BairesRoller" style="height:80px;border-radius:8px"><p>01123969935<br>bairesroller@outlook.com</p></div>
+      <div><b>Ayuda</b><p>Cómo medir<br>Cómo instalar<br>Preguntas frecuentes<br>Contacto</p></div>
+      <div><b>Empresa</b><p>Quiénes somos<br>Términos y condiciones</p></div>
+      <div><b>Seguinos</b><br><a href="#">Instagram</a><br><a href="#">Facebook</a><br><a href="https://api.whatsapp.com/send?phone=541123969935">WhatsApp</a></div>
+    </div>
+  </footer>
+  <a href="https://api.whatsapp.com/send?phone=541123969935&text=Hola!%20Quiero%20mas%20informacion%20.." class="btn wa">WhatsApp</a>
+  <script src="js/global.js"></script>
+  <script src="js/carrito.js"></script>
+</body>
+</html>

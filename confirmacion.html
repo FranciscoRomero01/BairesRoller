@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Confirmación | BairesRoller</title>
+  <meta name="description" content="Confirmación de pedido en BairesRoller.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/confirmacion.css">
+</head>
+<body>
+  <div class="top">Envío gratis CABA y GBA · Pagá de forma segura con Mercado Pago · [PROMO]</div>
+  <header>
+    <div class="w hd">
+      <a class="logo" href="index.html"><img src="mult/Logo.jpg" alt="Logo BairesRoller"></a>
+
+      <nav class="nav" id="menu-principal" aria-label="Principal">
+        <a href="producto.html?p=blackout-estandar">Blackout</a>
+        <a href="producto.html?p=screen-estandar">Screen</a>
+        <a href="producto.html?p=a-medida">A medida</a>
+        <a href="index.html#como">Cómo medir e instalar</a>
+        <a href="#contacto">Contacto</a>
+        <input class="buscador" aria-label="Buscar" placeholder="Buscar productos">
+      </nav>
+
+      <div class="r">
+        <a href="carrito.html" class="btn">Carrito (<span class="n">0</span>)</a>
+        <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+</header>
+
+  <main class="cart">
+    <div class="w" style="padding-top:28px;display:block">
+      <h1 style="font-size:38px;margin-bottom:12px">Confirmación</h1>
+      <ol class="pasos">
+        <li class="mut">1. Carrito</li>
+        <li class="mut">2. Datos y envío</li>
+        <li class="mut">3. Pago</li>
+        <li><b>4. Confirmación</b></li>
+      </ol>
+    </div>
+
+    <div class="w">
+      <div id="conf"></div>
+      <aside class="card" id="res" style="gap:16px;padding:24px;background:var(--bg)" aria-label="Resumen del pedido"></aside>
+    </div>
+  </main>
+
+  <footer id="contacto">
+    <div class="w g4" style="gap:32px">
+      <div><img src="mult/Logo.jpg" alt="Logo BairesRoller" style="height:80px;border-radius:8px"><p>01123969935<br>bairesroller@outlook.com</p></div>
+      <div><b>Ayuda</b><p>Cómo medir<br>Cómo instalar<br>Preguntas frecuentes<br>Contacto</p></div>
+      <div><b>Empresa</b><p>Quiénes somos<br>Términos y condiciones</p></div>
+      <div><b>Seguinos</b><br><a href="#">Instagram</a><br><a href="#">Facebook</a><br><a href="https://api.whatsapp.com/send?phone=541123969935">WhatsApp</a></div>
+    </div>
+  </footer>
+  <a href="https://api.whatsapp.com/send?phone=541123969935&text=Hola!%20Quiero%20mas%20informacion%20.." class="btn wa">WhatsApp</a>
+  <script src="js/global.js"></script>
+  <script src="js/confirmacion.js"></script>
+</body>
+</html>

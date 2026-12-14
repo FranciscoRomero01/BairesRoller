@@ -1,0 +1,258 @@
+/* Layout principal de dos columnas */
+.prod-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: start;
+  padding-block: 16px 56px;
+  gap: 48px;
+}
+
+/* Visor único de producto (acompaña el scroll en escritorio) */
+.prod-galeria {
+  position: sticky;
+  top: 90px;
+}
+
+.prod-visor {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  padding: 20px 20px 58px;
+  border-radius: 14px;
+  border: 1.5px solid var(--line);
+  background: #ECEAE4;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* object-fit: contain evita recortar la cadena lateral o el rollo superior */
+.prod-visor img {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  transition: opacity 0.2s ease, transform 0.22s ease;
+}
+
+.prod-visor img.cambiando {
+  opacity: 0.25;
+  transform: scale(0.985);
+}
+
+.prod-visor__tag {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  background: rgba(20, 24, 31, 0.9);
+  color: #fff;
+  padding: 9px 14px;
+  border-radius: 8px;
+  border-left: 3px solid var(--red);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  backdrop-filter: blur(4px);
+}
+
+/* Precio y medidas a medida */
+.precio {
+  color: var(--red);
+  font-size: 34px;
+  font-weight: 700;
+  min-height: 1.3em;
+}
+
+.dim {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* Bloques de configuración (Color / Mando / Caída) */
+.cfg-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cfg-titulo {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--ink);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cfg-titulo span {
+  color: var(--red);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* Selector de Color */
+.color-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.color-opt {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border: 1.5px solid #9AA0A8;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14.5px;
+  margin: 0;
+  transition: border-color 0.2s, background 0.2s, transform 0.12s;
+}
+
+.color-opt:hover {
+  border-color: var(--ink);
+}
+
+.color-opt input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.color-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid #8A9099;
+  flex: none;
+}
+
+.color-opt:has(:checked) {
+  border-color: var(--red);
+  background: #FFF8F8;
+  color: var(--red);
+  box-shadow: 0 0 0 1px var(--red);
+}
+
+.color-opt:has(:checked) .color-dot {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--red);
+}
+
+/* Tarjetas de Posición del mando y Caída del rollo */
+.opciones-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.opcion-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 13px 14px 13px 38px;
+  border: 1.5px solid #9AA0A8;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+  margin: 0;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.opcion-card:hover {
+  border-color: var(--ink);
+}
+
+.opcion-card input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* Indicador circular estilo radio button */
+.opcion-card::before {
+  content: "";
+  position: absolute;
+  left: 13px;
+  top: 15px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid #8A9099;
+  background: #fff;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.opcion-card strong {
+  font-size: 14.5px;
+  color: var(--ink);
+}
+
+.opcion-card small {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--mid);
+  line-height: 1.35;
+}
+
+.opcion-card:has(:checked) {
+  border-color: var(--red);
+  background: #FFF8F8;
+  box-shadow: 0 0 0 1px var(--red);
+}
+
+.opcion-card:has(:checked)::before {
+  border-color: var(--red);
+  background: var(--red);
+  box-shadow: inset 0 0 0 3px #fff;
+}
+
+.opcion-card:has(:checked) strong {
+  color: var(--red);
+}
+
+/* Caja de resumen de configuración elegida */
+.sel-resumen {
+  background: var(--bg);
+  border-left: 3px solid var(--red);
+  padding: 11px 14px;
+  border-radius: 0 8px 8px 0;
+  font-size: 13.5px;
+  color: var(--ink);
+  line-height: 1.5;
+}
+
+/* Responsive Tablet y Celular */
+@media (max-width: 860px) {
+  .prod-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .prod-galeria {
+    position: static;
+  }
+  .prod-visor {
+    height: 360px;
+    padding: 14px 14px 54px;
+  }
+}
+
+@media (max-width: 480px) {
+  .opciones-grid,
+  .dim {
+    grid-template-columns: 1fr;
+  }
+  .prod-visor {
+    padding: 0%;
+  }
+}
