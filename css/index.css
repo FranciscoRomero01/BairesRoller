@@ -48,13 +48,13 @@
 }
 
 .screen{
-  background: url("../mult/productos/cortina_screen_blanca.png");
+  background: url("../mult/productos/Sunscreen/Blanca_der_ad.jpeg");
   background-size: cover;
   background-position: center;
 }
 
 .medida{
-  background: url("../mult/productos/cortina_medida.webp");
+  background: url("../mult/productos/Medida/BO/Blanca_izq_at.jpeg");
   background-size: cover;
   background-position: center;
 }
@@ -260,9 +260,29 @@
 }
 
 @media (max-width: 768px) {
-  .opiniones-grid { flex-direction: column; gap: 30px; }
-  .opiniones-resumen { align-items: center; text-align: center; flex: none; }
-  .opiniones-carrusel { max-width: 100%; width: 100%; padding: 0 24px; }
-  .globo-texto { padding: 24px 20px; }
-  .globo-texto p { font-size: 1rem; }
+  .opiniones-grid {
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .opiniones-resumen {
+    align-items: center;
+    text-align: center;
+    flex: none;
+    width: 100%;
+  }
+
+  .opiniones-carrusel {
+    max-width: 100%;
+    width: 100%;
+    padding: 0 28px;
+  }
+
+  .globo-texto {
+    padding: 22px 18px;
+  }
+
+  .globo-texto p {
+    font-size: 1rem;
+  }
 }

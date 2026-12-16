@@ -232,18 +232,24 @@
   line-height: 1.5;
 }
 
-/* Responsive Tablet y Celular */
 @media (max-width: 860px) {
   .prod-layout {
     grid-template-columns: 1fr;
-    gap: 28px;
+    gap: 24px;
+    padding-block: 12px 44px;
   }
+
   .prod-galeria {
     position: static;
   }
+
   .prod-visor {
-    height: 360px;
-    padding: 14px 14px 54px;
+    height: 320px;
+    padding: 14px 14px 52px;
+  }
+
+  .precio {
+    font-size: 28px;
   }
 }
 
@@ -252,7 +258,15 @@
   .dim {
     grid-template-columns: 1fr;
   }
+
   .prod-visor {
-    padding: 0%;
+    height: 280px;
+    padding: 12px 12px 50px;
+    border-radius: 12px;
+  }
+
+  .prod-visor__tag {
+    font-size: 12px;
+    padding: 7px 10px;
   }
 }

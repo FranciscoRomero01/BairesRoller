@@ -100,6 +100,10 @@ if (box) {
          <div class="dim">
            <div><label for="an">Ancho (cm)</label><input id="an" type="number" min="${p.min}" max="${p.max}" value="120"></div>
            <div><label for="al">Alto (cm)</label><input id="al" type="number" min="${p.min}" max="${p.max}" value="150"></div>
+         </div>
+         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span style="font-size:13px;color:var(--mid)">¿Dudas con los centímetros?</span>
+          <button type="button" class="lnk abrir-medir" style="min-height:auto;color:var(--red);font-weight:600">Ver ilustración de cómo medir</button>
          </div>`;
 
     box.innerHTML = `

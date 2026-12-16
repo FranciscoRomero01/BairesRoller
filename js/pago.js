@@ -1,6 +1,6 @@
-const MP_LINK = ''; // Pegá acá tu link de pago de Mercado Pago
-const API = '';     // O la URL de tu servidor que genera la preferencia de pago
-
+// URL de tu backend que crea la preferencia en Mercado Pago y devuelve { url: init_point }
+// Ej: 'https://tu-servidor.com/api/crear-preferencia' o '/api/crear-preferencia'
+const API = 'http://localhost:3001/crear-preferencia';
 const cart = getCart();
 const datos = rd('datos');
 
@@ -32,36 +32,45 @@ if (!cart.length) {
   const pb = $('#pagarmp');
   if (pb) {
     pb.onclick = async () => {
+      if (!API) {
+        alert('Configurá la URL de tu servidor en la variable API dentro de js/pago.js.');
+        return;
+      }
+
+      const textoOriginal = pb.textContent;
       const ped = {
         id: 'P' + Date.now().toString(36).toUpperCase(),
         cliente: datos,
         items: cart,
-        total: total(cart),
+        total: Math.round(total(cart)),
         instalacion: units(cart) >= 3
       };
-      try { localStorage.setItem('pedido', JSON.stringify(ped)); } catch (e) {}
 
       try {
-        if (API) {
-          pb.disabled = true;
-          const r = await fetch(API, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(ped)
-          });
-          const j = await r.json();
-          if (!j.url) throw 0;
-          location = j.url;
-          return;
-        }
-        if (MP_LINK) {
-          location = MP_LINK;
-          return;
-        }
-        alert('Falta conectar Mercado Pago: configurá API o MP_LINK en js/pago.js');
+        localStorage.setItem('pedido', JSON.stringify(ped));
+      } catch (e) {}
+
+      try {
+        pb.disabled = true;
+        pb.textContent = 'Generando link de pago...';
+
+        const r = await fetch(API, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(ped)
+        });
+
+        if (!r.ok) throw new Error('Error en el servidor de pagos');
+
+        const data = await r.json();
+        const linkPago = data.url || data.init_point;
+        if (!linkPago) throw new Error('No se recibió el link de pago');
+
+        location.href = linkPago;
       } catch (e) {
         pb.disabled = false;
-        alert('No pudimos iniciar el pago. Probá de nuevo.');
+        pb.textContent = textoOriginal;
+        alert('No pudimos generar el enlace de Mercado Pago. Revisá la conexión o intentá de nuevo.');
       }
     };
   }

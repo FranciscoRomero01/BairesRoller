@@ -178,3 +178,70 @@ if (navToggle && navMenu) {
     }
   });
 }
+
+
+// =========================================================
+// MODAL EMERGENTE: CÓMO MEDIR
+// =========================================================
+(function iniciarModalMedir() {
+  const modalHTML = `
+    <div class="modal-overlay" id="modal-medir" role="dialog" aria-modal="true" aria-labelledby="modal-medir-titulo">
+      <div class="modal-caja">
+        <button type="button" class="modal-cerrar" aria-label="Cerrar guía">&times;</button>
+        <span style="display:inline-block;background:#FFF5F6;color:var(--red);font-size:11.5px;font-weight:700;letter-spacing:1px;padding:4px 10px;border-radius:999px;margin-bottom:6px">GUÍA RÁPIDA</span>
+        <h2 id="modal-medir-titulo" style="font-size:24px;margin:0">¿Cómo medir tu ventana?</h2>
+        <div class="modal-img-box">
+          <img src="mult/como-medir.jpeg" alt="Ilustración de cómo medir ancho y alto de la ventana">
+        </div>
+        <button type="button" class="btn modal-entendido" href="producto.html?p=a-medida" style="width:100%">¡Entendido, cargar medidas!</button>
+      </div>
+    </div>
+  `;
+
+  document.body.insertAdjacentHTML('beforeend', modalHTML);
+
+  const overlay = document.getElementById('modal-medir');
+  const btnCerrar = overlay.querySelector('.modal-cerrar');
+  const btnOk = overlay.querySelector('.modal-entendido');
+
+  window.abrirGuiaMedir = () => {
+    overlay.classList.add('abierto');
+    document.body.style.overflow = 'hidden';
+  };
+
+  const cerrarGuiaMedir = () => {
+    overlay.classList.remove('abierto');
+    document.body.style.overflow = '';
+  };
+
+  btnCerrar.addEventListener('click', cerrarGuiaMedir);
+  btnOk.addEventListener('click', cerrarGuiaMedir);
+
+  overlay.addEventListener('click', e => {
+    if (e.target === overlay) cerrarGuiaMedir();
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && overlay.classList.contains('abierto')) {
+      cerrarGuiaMedir();
+    }
+  });
+
+  // Abrir al tocar cualquier enlace o botón con class="abrir-medir" o href="#como"
+  document.addEventListener('click', e => {
+    const trigger = e.target.closest('.abrir-medir, a[href$="#como"], a[href="#como-medir"]');
+    if (trigger) {
+      e.preventDefault();
+      window.abrirGuiaMedir();
+    }
+  });
+
+  // Aparecer automáticamente (una vez por sesión) al entrar a "Cortina a medida"
+  const params = new URLSearchParams(location.search);
+  if (params.get('p') === 'a-medida' && !sessionStorage.getItem('guiaMedirVista')) {
+    setTimeout(() => {
+      window.abrirGuiaMedir();
+      sessionStorage.setItem('guiaMedirVista', '1');
+    }, 1200);
+  }
+})();
