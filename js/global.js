@@ -53,6 +53,14 @@ const PRODUCTOS = {
       ['180 x 220 cm', 180, 220]
     ]
   },
+  'blackout-medida': {
+    nombre: 'Blackout a medida',
+    tela: 'Blackout',
+    tipo: 'm',
+    desc: 'Bloquea la luz casi por completo en el ancho y alto exactos de tu ventana.',
+    min: 40,
+    max: 300
+  },
   'screen-estandar': {
     nombre: 'Sunscreen estándar',
     tela: 'Sunscreen',
@@ -64,10 +72,11 @@ const PRODUCTOS = {
       ['180 x 220 cm', 180, 220]
     ]
   },
-  'a-medida': {
-    nombre: 'Cortina a medida',
+  'screen-medida': {
+    nombre: 'Sunscreen a medida',
+    tela: 'Sunscreen',
     tipo: 'm',
-    desc: 'Blackout o Sunscre en en el ancho y alto exactos de tu ventana.',
+    desc: 'Filtra la luz solar y deja ver hacia el exterior en el ancho y alto exactos de tu ventana.',
     min: 40,
     max: 300
   }

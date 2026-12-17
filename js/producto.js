@@ -3,10 +3,10 @@
 // =========================================================
 const FOTOS = {
   // ---- MEDIDAS ESTÁNDAR: BLACKOUT ----
-  'estandar-blackout-blanco-derecha-adelante':   'mult/productos/BlackOut/Blanca_der_adelante',
-  'estandar-blackout-blanco-derecha-pegada':     'mult/productos/BlackOut/Blanca_Derecha_Atras',
-  'estandar-blackout-blanco-izquierda-adelante': 'mult/productos/BlackOut/Blanca_izq_adelante',
-  'estandar-blackout-blanco-izquierda-pegada':   'mult/productos/BlackOut/Blanca_izq_atras',
+  'estandar-blackout-blanco-derecha-adelante':   'mult/productos/BlackOut/Blanca_der_ad',
+  'estandar-blackout-blanco-derecha-pegada':     'mult/productos/BlackOut/Blanca_der_at',
+  'estandar-blackout-blanco-izquierda-adelante': 'mult/productos/BlackOut/Blanca_izq_ad',
+  'estandar-blackout-blanco-izquierda-pegada':   'mult/productos/BlackOut/Blanca_izq_at',
 
   'estandar-blackout-negro-derecha-adelante':    'mult/productos/BlackOut/Negra_der_ad',
   'estandar-blackout-negro-derecha-pegada':      'mult/productos/BlackOut/Negra_der_at',
@@ -14,15 +14,15 @@ const FOTOS = {
   'estandar-blackout-negro-izquierda-pegada':    'mult/productos/BlackOut/Negra_izq_at',
 
   // ---- MEDIDAS ESTÁNDAR: SUNSCREEN ----
-  'estandar-screen-blanco-derecha-adelante':     'mult/productos/Screen/Blanca_der_adelante',
-  'estandar-screen-blanco-derecha-pegada':       'mult/productos/Screen/Blanca_Derecha_Atras',
-  'estandar-screen-blanco-izquierda-adelante':   'mult/productos/Screen/Blanca_izq_adelante',
-  'estandar-screen-blanco-izquierda-pegada':     'mult/productos/Screen/Blanca_izq_atras',
+  'estandar-screen-blanco-derecha-adelante':     'mult/productos/Sunscreen/Blanca_der_ad',
+  'estandar-screen-blanco-derecha-pegada':       'mult/productos/Sunscreen/Blanca_der_at',
+  'estandar-screen-blanco-izquierda-adelante':   'mult/productos/Sunscreen/Blanca_izq_ad',
+  'estandar-screen-blanco-izquierda-pegada':     'mult/productos/Sunscreen/Blanca_izq_at',
 
-  'estandar-screen-negro-derecha-adelante':      'mult/productos/Screen/Negra_der_ad',
-  'estandar-screen-negro-derecha-pegada':        'mult/productos/Screen/Negra_der_at',
-  'estandar-screen-negro-izquierda-adelante':    'mult/productos/Screen/Negra_izq_ad',
-  'estandar-screen-negro-izquierda-pegada':      'mult/productos/Screen/Negra_izq_at',
+  'estandar-screen-negro-derecha-adelante':      'mult/productos/Sunscreen/Negra_der_ad',
+  'estandar-screen-negro-derecha-pegada':        'mult/productos/Sunscreen/Negra_der_at',
+  'estandar-screen-negro-izquierda-adelante':    'mult/productos/Sunscreen/Negra_izq_ad',
+  'estandar-screen-negro-izquierda-pegada':      'mult/productos/Sunscreen/Negra_izq_at',
 
   // ---- A MEDIDA: BLACKOUT (carpeta Medida/BO) ----
   'medida-blackout-blanco-derecha-adelante':     'mult/productos/Medida/BO/Blanca_der_ad',
@@ -76,7 +76,8 @@ function ponerImagen(imgEl, rutaBase) {
 const box = $('#prod');
 
 if (box) {
-  const id = new URLSearchParams(location.search).get('p');
+  const params = new URLSearchParams(location.search);
+  const id = params.get('p');
   const p = PRODUCTOS[id];
 
   if (!p) {
@@ -84,24 +85,20 @@ if (box) {
   } else {
     document.title = p.nombre + ' | BairesRoller';
 
+    const telaFija = p.tela || (id && id.includes('screen') ? 'Sunscreen' : 'Blackout');
+
     const med = p.tipo === 'e'
       ? `<div>
            <label for="med">Medida estándar</label>
-           <select id="med">${p.medidas.map(m => `<option>${m[0]}</option>`).join('')}</select>
+           <select id="med">${(p.medidas || []).map(m => `<option>${m[0]}</option>`).join('')}</select>
          </div>`
-      : `<div>
-           <label for="tela">Tipo de tela</label>
-           <select id="tela">
-             ${Object.keys(PRECIOS.telas).map(t => `<option value="${t}">${t} (${fmt(PRECIOS.telas[t])}/m²)</option>`).join('')}
-           </select>
-         </div>
-         <div class="dim">
+      : `<div class="dim">
            <div><label for="an">Ancho (cm)</label><input id="an" type="number" min="${p.min}" max="${p.max}" value="120"></div>
            <div><label for="al">Alto (cm)</label><input id="al" type="number" min="${p.min}" max="${p.max}" value="150"></div>
          </div>
          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
-          <span style="font-size:13px;color:var(--mid)">¿Dudas con los centímetros?</span>
-          <button type="button" class="lnk abrir-medir" style="min-height:auto;color:var(--red);font-weight:600">Ver ilustración de cómo medir</button>
+           <span style="font-size:13px;color:var(--mid)">¿Dudas con los centímetros?</span>
+           <button type="button" class="lnk abrir-medir" style="min-height:auto;color:var(--red);font-weight:600">Ver ilustración de cómo medir</button>
          </div>`;
 
     box.innerHTML = `
@@ -119,7 +116,7 @@ if (box) {
           <small class="mut" id="pr-desglose" style="display:block;font-size:13px;margin-top:2px"></small>
         </div>
 
-        <p class="mut" style="margin:0;line-height:1.5">${p.desc}</p>
+        ${p.desc ? `<p class="mut" style="margin:0;line-height:1.5">${p.desc}</p>` : ''}
 
         <form id="f" novalidate style="display:flex;flex-direction:column;gap:16px">
           ${med}
@@ -211,13 +208,11 @@ if (box) {
       const colorEl = document.querySelector('[name="color"]:checked');
       const mandoEl = document.querySelector('[name="mando"]:checked');
       const caidaEl = document.querySelector('[name="caida"]:checked');
-
-      const telaNombre = p.tipo === 'm' ? $('#tela').value : p.tela;
-      const telaSlug = telaNombre.toLowerCase().includes('screen') ? 'screen' : 'blackout';
+      const telaSlug = telaFija.toLowerCase().includes('screen') ? 'screen' : 'blackout';
 
       return {
         telaSlug,
-        telaNombre,
+        telaNombre: telaFija,
         color: colorEl.value,
         colorSlug: colorEl.dataset.slug,
         mando: mandoEl.value,
@@ -253,31 +248,48 @@ if (box) {
       cur = null;
 
       const s = getSeleccion();
-      let ancho = 0, alto = 0, detalleMedida = '';
 
       if (p.tipo === 'e') {
         const m = p.medidas[$('#med').selectedIndex];
-        detalleMedida = m[0];
-        ancho = m[1];
-        alto = m[2];
+        const detalleMedida = m[0];
+
+        if (typeof m[1] === 'number' && typeof m[2] === 'number' && typeof calcularPrecioCortina === 'function') {
+          const cot = calcularPrecioCortina(s.telaNombre, m[1], m[2]);
+          cur = { precio: cot.total, detalle: detalleMedida };
+          $('#pr').textContent = fmt(cur.precio);
+          if (desg) {
+            desg.textContent = `Tela ${s.telaNombre} (${cot.m2.toFixed(2).replace('.', ',')} m²): ${fmt(cot.subtotalTela)}`;
+          }
+        } else {
+          const precioFijo = typeof m[1] === 'number' ? m[1] : 0;
+          cur = { precio: precioFijo, detalle: detalleMedida };
+          $('#pr').textContent = fmt(cur.precio);
+          if (desg) desg.textContent = `Medida estándar · ${s.telaNombre}`;
+        }
       } else {
-        ancho = +$('#an').value;
-        alto = +$('#al').value;
+        const ancho = +$('#an').value;
+        const alto = +$('#al').value;
         if (!(ancho >= p.min && ancho <= p.max && alto >= p.min && alto <= p.max)) {
           er.textContent = `Ingresá medidas entre ${p.min} y ${p.max} cm.`;
           $('#pr').textContent = '';
           if (desg) desg.textContent = '';
           return;
         }
-        detalleMedida = `${ancho} x ${alto} cm · ${s.telaNombre}`;
-      }
-
-      const cot = calcularPrecioCortina(s.telaNombre, ancho, alto);
-      cur = { precio: cot.total, detalle: detalleMedida };
-
-      $('#pr').textContent = fmt(cur.precio);
-      if (desg) {
-        desg.textContent = `Tela ${s.telaNombre} (${cot.m2.toFixed(2).replace('.', ',')} m²): ${fmt(cot.subtotalTela)}`;
+        const detalleMedida = `${ancho} x ${alto} cm · ${s.telaNombre}`;
+        if (typeof calcularPrecioCortina === 'function') {
+          const cot = calcularPrecioCortina(s.telaNombre, ancho, alto);
+          cur = { precio: cot.total, detalle: detalleMedida };
+          $('#pr').textContent = fmt(cur.precio);
+          if (desg) {
+            desg.textContent = `Tela ${s.telaNombre} (${cot.m2.toFixed(2).replace('.', ',')} m²): ${fmt(cot.subtotalTela)}`;
+          }
+        } else {
+          const m2 = Math.max(1, (ancho * alto) / 10000);
+          const precioM2 = (p.m2 && p.m2[s.telaNombre]) || 0;
+          cur = { precio: Math.round(m2 * precioM2), detalle: detalleMedida };
+          $('#pr').textContent = fmt(cur.precio);
+          if (desg) desg.textContent = `${m2.toFixed(2).replace('.', ',')} m² · ${s.telaNombre}`;
+        }
       }
 
       $('#sel-resumen').innerHTML = `
