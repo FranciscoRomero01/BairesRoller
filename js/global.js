@@ -137,48 +137,56 @@ if (hdr) {
 }
 
 // Menú hamburguesa responsive
-const navToggle = document.querySelector('.nav-toggle');
-const navMenu = document.querySelector('#menu-principal');
+const header = document.querySelector('header');
+const navToggle = header.querySelector('.nav-toggle');
+const navMenu = header.querySelector('#menu-principal');
+const item = header.querySelector('.item');
+const subBtn = header.querySelector('.sub-btn');
+const btnBuscar = header.querySelector('.btn-buscar');
+const panel = header.querySelector('#panel-busqueda');
 
-if (navToggle && navMenu) {
-  const cerrarMenu = () => {
-    navMenu.classList.remove('abierto');
-    navToggle.classList.remove('activo');
-    navToggle.setAttribute('aria-expanded', 'false');
-    navToggle.setAttribute('aria-label', 'Abrir menú');
-  };
+const setSub = abierto => {
+  item.classList.toggle('open', abierto);
+  subBtn.setAttribute('aria-expanded', String(abierto));
+};
+const setMenu = abierto => {
+  navMenu.classList.toggle('abierto', abierto);
+  navToggle.classList.toggle('activo', abierto);
+  navToggle.setAttribute('aria-expanded', String(abierto));
+  navToggle.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
+  if (!abierto) setSub(false);
+};
+const setBusqueda = abierto => {
+  panel.classList.toggle('abierto', abierto);
+  btnBuscar.setAttribute('aria-expanded', String(abierto));
+  if (abierto) panel.querySelector('input').focus();
+};
+const cerrarTodo = () => { setMenu(false); setBusqueda(false); };
 
-  navToggle.addEventListener('click', () => {
-    const abierto = navMenu.classList.toggle('abierto');
-    navToggle.classList.toggle('activo', abierto);
-    navToggle.setAttribute('aria-expanded', String(abierto));
-    navToggle.setAttribute('aria-label', abierto ? 'Cerrar menú' : 'Abrir menú');
-  });
+navToggle.addEventListener('click', () => {
+  setBusqueda(false);
+  setMenu(!navMenu.classList.contains('abierto'));
+});
+subBtn.addEventListener('click', () => setSub(!item.classList.contains('open')));
+btnBuscar.addEventListener('click', () => {
+  const abrir = !panel.classList.contains('abierto');
+  setMenu(false);
+  setBusqueda(abrir);
+});
+navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', cerrarTodo));
 
-  navMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', cerrarMenu);
-  });
-
-  document.addEventListener('click', e => {
-    if (!e.target.closest('header') && navMenu.classList.contains('abierto')) {
-      cerrarMenu();
-    }
-  });
-
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && navMenu.classList.contains('abierto')) {
-      cerrarMenu();
-      navToggle.focus();
-    }
-  });
-
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 920 && navMenu.classList.contains('abierto')) {
-      cerrarMenu();
-    }
-  });
-}
-
+document.addEventListener('click', e => {
+  if (!e.target.closest('header')) cerrarTodo();
+  else if (!e.target.closest('.item')) setSub(false);
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (navMenu.classList.contains('abierto')) navToggle.focus();
+  else if (item.classList.contains('open')) subBtn.focus();
+  else if (panel.classList.contains('abierto')) btnBuscar.focus();
+  cerrarTodo();
+});
+window.matchMedia('(max-width: 920px)').addEventListener('change', cerrarTodo);
 
 // =========================================================
 // MODAL EMERGENTE: CÓMO MEDIR

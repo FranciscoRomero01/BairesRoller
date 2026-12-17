@@ -41,6 +41,97 @@
 
 /* Productos */
 
+/* Grilla de 2 tarjetas estilo catálogo */
+.prod-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.prod-cat-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 24px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 6px 20px rgba(20, 24, 31, 0.08);
+  border: 1px solid var(--line);
+}
+
+.prod-cat-title {
+  margin: 0;
+  text-align: center;
+  color: var(--red);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.prod-cat-img {
+  border-radius: 14px;
+  overflow: hidden;
+  height: 220px;
+}
+
+.prod-cat-img .ph {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.prod-cat-desc {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: var(--mid);
+  flex: 1;
+}
+
+.prod-cat-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.prod-pill-btn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: #6c6f73;
+  color: #fff;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 11px 14px;
+  border-radius: 999px;
+  transition: background 0.18s ease, transform 0.15s ease;
+}
+
+.prod-pill-btn:hover {
+  background: var(--red);
+  transform: translateY(-1px);
+}
+
+.prod-pill-btn .arrow {
+  font-size: 14px;
+  line-height: 1;
+}
+
+@media (max-width: 720px) {
+  .prod-cards-grid {
+    grid-template-columns: 1fr;
+    max-width: 420px;
+  }
+}
+
 .blackout{
   background: url("../mult/productos/BlackOut/Blanca_der_adelante.jpg");
   background-size: cover;

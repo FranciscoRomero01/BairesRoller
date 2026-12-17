@@ -84,8 +84,6 @@ if (box) {
   } else {
     document.title = p.nombre + ' | BairesRoller';
 
-    const sufijoSistema = PRECIOS.sistemaPorMetroLineal ? '/m ancho' : '';
-
     const med = p.tipo === 'e'
       ? `<div>
            <label for="med">Medida estándar</label>
@@ -177,23 +175,6 @@ if (box) {
             </div>
           </div>
 
-          <!-- 4. SISTEMA -->
-          <div class="cfg-grupo">
-            <div class="cfg-titulo">4. Sistema <span id="lbl-sistema">34mm</span></div>
-            <div class="opciones-grid">
-              <label class="opcion-card">
-                <input type="radio" name="sistema" value="34mm" checked>
-                <strong>Sistema 34mm · ${fmt(PRECIOS.sistemas['34mm'])}${sufijoSistema}</strong>
-                <small>Ideal para medidas estándar y anchos hasta 180 cm</small>
-              </label>
-              <label class="opcion-card">
-                <input type="radio" name="sistema" value="38mm">
-                <strong>Sistema 38mm · ${fmt(PRECIOS.sistemas['38mm'])}${sufijoSistema}</strong>
-                <small>Tubo reforzado para paños anchos o mayor peso</small>
-              </label>
-            </div>
-          </div>
-
           <div class="sel-resumen" id="sel-resumen"></div>
 
           <div style="display:flex;gap:12px">
@@ -230,7 +211,6 @@ if (box) {
       const colorEl = document.querySelector('[name="color"]:checked');
       const mandoEl = document.querySelector('[name="mando"]:checked');
       const caidaEl = document.querySelector('[name="caida"]:checked');
-      const sistemaEl = document.querySelector('[name="sistema"]:checked');
 
       const telaNombre = p.tipo === 'm' ? $('#tela').value : p.tela;
       const telaSlug = telaNombre.toLowerCase().includes('screen') ? 'screen' : 'blackout';
@@ -243,8 +223,7 @@ if (box) {
         mando: mandoEl.value,
         mandoSlug: mandoEl.dataset.slug,
         caida: caidaEl.value,
-        caidaSlug: caidaEl.dataset.slug,
-        sistema: sistemaEl.value
+        caidaSlug: caidaEl.dataset.slug
       };
     };
 
@@ -254,7 +233,6 @@ if (box) {
       $('#lbl-color').textContent = s.color;
       $('#lbl-mando').textContent = s.mando.replace('Mando ', '');
       $('#lbl-caida').textContent = s.caida.replace('Caída ', '');
-      $('#lbl-sistema').textContent = s.sistema;
 
       const modo = p.tipo === 'm' ? 'medida' : 'estandar';
       const claveExacta = `${modo}-${s.telaSlug}-${s.colorSlug}-${s.mandoSlug}-${s.caidaSlug}`;
@@ -294,16 +272,16 @@ if (box) {
         detalleMedida = `${ancho} x ${alto} cm · ${s.telaNombre}`;
       }
 
-      const cot = calcularPrecioCortina(s.telaNombre, ancho, alto, s.sistema);
+      const cot = calcularPrecioCortina(s.telaNombre, ancho, alto);
       cur = { precio: cot.total, detalle: detalleMedida };
 
       $('#pr').textContent = fmt(cur.precio);
       if (desg) {
-        desg.textContent = `Tela ${s.telaNombre} (${cot.m2.toFixed(2).replace('.', ',')} m²): ${fmt(cot.subtotalTela)} + Sistema ${s.sistema}: ${fmt(cot.subtotalSistema)}`;
+        desg.textContent = `Tela ${s.telaNombre} (${cot.m2.toFixed(2).replace('.', ',')} m²): ${fmt(cot.subtotalTela)}`;
       }
 
       $('#sel-resumen').innerHTML = `
-        <b>Tu configuración:</b> ${cur.detalle} · <b>${s.color}</b> · <b>${s.mando}</b> · <b>${s.caida}</b> · <b>Sistema ${s.sistema}</b>
+        <b>Tu configuración:</b> ${cur.detalle} · <b>${s.color}</b> · <b>${s.mando}</b> · <b>${s.caida}</b>
       `;
     };
 
@@ -325,7 +303,7 @@ if (box) {
       const c = getCart();
       const q = Math.max(1, +$('#q').value || 1);
       const s = getSeleccion();
-      const detalleCompleto = `${cur.detalle} · ${s.color} · ${s.mando} · ${s.caida} · Sistema ${s.sistema}`;
+      const detalleCompleto = `${cur.detalle} · ${s.color} · ${s.mando} · ${s.caida}`;
 
       c.push({
         nombre: p.nombre,

@@ -57,94 +57,63 @@ h1, h2, h3 {
 }
 
 /* Header sticky con transición gradual al scrollear */
-header {
-  --p: 0;
-  position: sticky;
-  top: 0;
-  width: 100%;
-  z-index: 100;
-  background-color: color-mix(in srgb, #0A0A0A calc(var(--p) * 100%), #fff);
-  border-bottom: 1px solid color-mix(in srgb, #E1DED6 calc((1 - var(--p)) * 100%), transparent);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, calc(.35 * var(--p)));
-}
+/* ===== CSS DEL HEADER (copiar a tu hoja de estilos) ===== */
+:root { --rojo:#d0021b; --negro:#111; --blanco:#fff; --borde:#e6e6e6; }
+body { margin:0; font-family:Arial, Helvetica, sans-serif; }
 
-header .hd {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-  padding-block: calc(16px - 8px * var(--p));
-}
+header { position:sticky; top:0; z-index:100; background:var(--blanco); color:var(--negro); border-bottom:1px solid var(--borde); }
+header * { box-sizing:border-box; }
+header a { color:inherit; text-decoration:none; }
+header button { font:inherit; color:inherit; background:none; border:0; cursor:pointer; padding:0; }
+header :focus-visible { outline:2px solid var(--rojo); outline-offset:2px; }
 
-header .logo {
-  font: 700 calc(26px - 6px * var(--p)) "Space Grotesk", sans-serif;
-  display: inline-flex;
-  align-items: center;
-  flex-shrink: 0;
-}
+.aviso { background:var(--negro); color:var(--blanco); text-align:center; font-size:13px; font-weight:bold; padding:9px 12px; }
 
-header .logo img {
-  height: calc(48px - 8px * var(--p));
-  width: auto;
-  border-radius: 6px;
-}
+header .hd { max-width:1280px; margin:0 auto; padding:0 24px; min-height:80px; display:flex; align-items:center; gap:24px; }
+header .logo img { display:block; height:48px; width:auto; }
 
-header .logo,
-header .logo b,
-header .nav a,
-header .hd .r a:not(.btn) {
-  color: color-mix(in srgb, var(--red-bright) calc(var(--p) * 100%), #14181F);
-}
+header .nav { display:flex; flex:1; justify-content:center; align-items:center; gap:32px; }
+header .nav > a, header .sub-btn { font-size:13px; font-weight:bold; text-transform:uppercase; line-height:80px; white-space:nowrap; }
+header .nav > a:hover, header .item:hover .sub-btn { color:var(--rojo); }
 
-header .logo b {
-  color: color-mix(in srgb, var(--red-bright) calc(var(--p) * 100%), var(--red));
-}
+header .item { position:relative; }
+header .sub-btn::after { content:""; display:inline-block; width:6px; height:6px; margin-left:8px; border:solid currentColor; border-width:0 2px 2px 0; transform:translateY(-3px) rotate(45deg); }
+header .sub { display:none; position:absolute; top:100%; left:-20px; min-width:220px; background:var(--blanco); border:1px solid var(--borde); border-top:3px solid var(--rojo); padding:8px 0; box-shadow:0 12px 24px rgba(0,0,0,.12); }
+header .sub a { display:block; padding:12px 20px; font-size:14px; }
+header .sub a:hover { background:#f5f5f5; color:var(--rojo); }
+header .item.open .sub { display:block; }
+@media (hover:hover) and (min-width:921px) { header .item:hover .sub { display:block; } }
 
-header .nav {
-  display: flex;
-  align-items: center;
-  flex: 1;
-  gap: 24px;
-  font-weight: 500;
-  flex-wrap: wrap;
-  font-size: calc(15.5px - 0.5px * var(--p));
-}
+header .r { display:flex; align-items:center; gap:24px; }
+header .accion { display:flex; align-items:center; gap:8px; font-size:13px; }
+header .accion svg { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.8; }
+header .accion:hover { color:var(--rojo); }
+header .carrito { position:relative; }
+header .carrito .n { position:absolute; top:-8px; left:12px; min-width:18px; height:18px; border-radius:9px; background:var(--rojo); color:var(--blanco); font-size:11px; font-weight:bold; line-height:18px; text-align:center; }
 
-header .nav a:hover,
-header .hd .r a:not(.btn):hover {
-  color: color-mix(in srgb, #fff calc(var(--p) * 100%), var(--red));
-}
+header .panel-busqueda { display:none; border-top:1px solid var(--borde); padding:12px 24px; }
+header .panel-busqueda.abierto { display:block; }
+header .buscador { display:block; width:100%; max-width:640px; margin:0 auto; padding:12px 16px; font-size:16px; border:1px solid #bbb; border-radius:4px; }
 
-header .buscador {
-  width: 190px;
-  min-height: 38px;
-  margin-left: auto;
-  font-size: 14px;
-}
+header .nav-toggle { display:none; width:32px; height:32px; }
+header .nav-toggle span { display:block; width:24px; height:2px; margin:5px auto; background:var(--negro); transition:.2s; }
+header .nav-toggle.activo span:nth-child(1) { transform:translateY(7px) rotate(45deg); }
+header .nav-toggle.activo span:nth-child(2) { opacity:0; }
+header .nav-toggle.activo span:nth-child(3) { transform:translateY(-7px) rotate(-45deg); }
 
-header .hd .r {
-  margin-left: auto;
-  display: flex;
-  gap: 10px;
-  align-items: center;
-  flex-shrink: 0;
-}
+@media (max-width:920px) {
+  header .hd { display:grid; grid-template-columns:1fr auto 1fr; min-height:64px; padding:0 12px; gap:8px; }
+  header .nav-toggle { display:block; grid-column:1; grid-row:1; }
+  header .logo { grid-column:2; grid-row:1; }
+  header .logo img { height:36px; }
+  header .r { grid-column:3; grid-row:1; justify-self:end; gap:16px; }
+  header .accion .txt { display:none; }
 
-header .btn {
-  background-color: color-mix(in srgb, #6b0b0b calc((1 - var(--p)) * 100%), var(--g));
-  color: color-mix(in srgb, var(--red-bright) calc(var(--p) * 100%), #fff);
-  box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--red-bright) calc(var(--p) * 100%), transparent);
-  padding: calc(10px - 3px * var(--p)) calc(16px - 2px * var(--p));
-  min-height: 42px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  white-space: nowrap;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  header, header .hd, .logo, .nav, .nav-toggle span {
-    transition: none;
-  }
+  header .nav { display:none; position:absolute; top:100%; left:0; right:0; max-height:calc(100vh - 120px); overflow-y:auto; flex-direction:column; align-items:stretch; gap:0; background:var(--blanco); border-bottom:3px solid var(--rojo); }
+  header .nav.abierto { display:flex; }
+  header .nav > a, header .sub-btn { display:block; width:100%; text-align:left; line-height:1.2; padding:16px 20px; border-top:1px solid var(--borde); }
+  header .sub { position:static; border:0; box-shadow:none; background:#f5f5f5; padding:0; }
+  header .sub a { padding:14px 32px; }
 }
 
 /* Layout y componentes base */

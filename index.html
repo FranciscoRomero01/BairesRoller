@@ -13,26 +13,43 @@
 <body>
   <div class="top">Envío gratis CABA y GBA · Pagá de forma segura con Mercado Pago · Instalación sin cargo llevando 3 o más cortinas</div>
   <header>
+    <div class="aviso">Envío gratis. Instalación gratis comprando 3 productos.</div>
+
     <div class="w hd">
-      <a class="logo" href="index.html"><img src="mult/Logo.jpg" alt="Logo BairesRoller"></a>
+      <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
+        <span></span><span></span><span></span>
+      </button>
+
+      <a class="logo" href="index.html"><img src="mult/Logo.jpg" alt="BairesRoller"></a>
 
       <nav class="nav" id="menu-principal" aria-label="Principal">
-        <a href="producto.html?p=blackout-estandar">Blackout</a>
-        <a href="producto.html?p=screen-estandar">Screen</a>
-        <a href="producto.html?p=a-medida">A medida</a>
+        <a href="producto.html?p=a-medida">Cortinas a medida</a>
+        <div class="item">
+          <button type="button" class="sub-btn" aria-expanded="false">Medidas estándar</button>
+          <div class="sub">
+            <a href="producto.html?p=blackout-estandar">Blackout</a>
+            <a href="producto.html?p=screen-estandar">Screen</a>
+          </div>
+        </div>
         <a href="index.html#como">Cómo medir</a>
         <a href="#contacto">Contacto</a>
-        <input class="buscador" aria-label="Buscar" placeholder="Buscar productos">
       </nav>
 
       <div class="r">
-        <a href="carrito.html" class="btn">Carrito (<span class="n">0</span>)</a>
-        <button type="button" class="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-principal">
-          <span></span>
-          <span></span>
-          <span></span>
+        <button type="button" class="accion btn-buscar" aria-label="Buscar" aria-expanded="false" aria-controls="panel-busqueda">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+          <span class="txt">Buscar</span>
         </button>
+        <a href="carrito.html" class="accion carrito" aria-label="Carrito">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="n">0</span>
+          <span class="txt">Carrito</span>
+        </a>
       </div>
+    </div>
+
+    <div class="panel-busqueda" id="panel-busqueda">
+      <input type="search" class="buscador" aria-label="Buscar productos" placeholder="Buscar productos">
     </div>
   </header>
 
@@ -58,25 +75,49 @@
       <div class="w">
         <h2 style="font-size:36px;margin-bottom:8px">Nuestros productos</h2>
         <p class="mut" style="margin:0 0 28px">Disponibles en blanco y negro. Envío gratis a todo el país.</p>
-        <div class="g4">
-          <div class="card">
-            <div class="ph blackout" style="height:220px"></div>
-            <h3>Blackout estándar</h3>
-            <p class="mut" style="margin:0">Bloquea la luz, medidas fijas</p>
-            <div><a href="producto.html?p=blackout-estandar" class="btn" style="padding:10px 16px">Comprar</a></div>
-          </div>
-          <div class="card">
-            <div class="ph screen" style="height:220px"></div>
-            <h3>Screen estándar</h3>
-            <p class="mut" style="margin:0">Filtra la luz, medidas fijas</p>
-            <div><a href="producto.html?p=screen-estandar" class="btn" style="padding:10px 16px">Comprar</a></div>
-          </div>
-          <div class="card">
-            <div class="ph medida" style="height:220px"></div>
-            <h3>Cortinas a medida</h3>
-            <p class="mut" style="margin:0">Blackout o Screen en tu medida exacta</p>
-            <div><a href="producto.html?p=a-medida" class="btn" style="padding:10px 16px">Configurar a medida</a></div>
-          </div>
+
+        <div class="prod-cards-grid">
+          <!-- BLACK OUT -->
+          <article class="prod-cat-card">
+            <h3 class="prod-cat-title">Black Out</h3>
+            <div class="prod-cat-img">
+              <div class="ph blackout"></div>
+            </div>
+            <p class="prod-cat-desc">
+              El Black Out es un tejido utilizado para opacar o bloquear completamente la luz exterior.
+            </p>
+            <div class="prod-cat-btns">
+              <a href="producto.html?p=a-medida&tela=Blackout" class="prod-pill-btn">
+                <span>A MEDIDA</span>
+                <span class="arrow">→</span>
+              </a>
+              <a href="producto.html?p=blackout-estandar" class="prod-pill-btn">
+                <span>ESTANDAR</span>
+                <span class="arrow">→</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- SUN SCREEN -->
+          <article class="prod-cat-card">
+            <h3 class="prod-cat-title">Sun Screen</h3>
+            <div class="prod-cat-img">
+              <div class="ph screen"></div>
+            </div>
+            <p class="prod-cat-desc">
+              El Sun Screen es una fibra técnica que combina características estéticas y funcionales.
+            </p>
+            <div class="prod-cat-btns">
+              <a href="producto.html?p=a-medida&tela=Sunscreen" class="prod-pill-btn">
+                <span>A MEDIDA</span>
+                <span class="arrow">→</span>
+              </a>
+              <a href="producto.html?p=screen-estandar" class="prod-pill-btn">
+                <span>ESTANDAR</span>
+                <span class="arrow">→</span>
+              </a>
+            </div>
+          </article>
         </div>
       </div>
     </section>
